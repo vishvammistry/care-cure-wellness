@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Care & Cure Wellness | OHC & Corporate Health Solutions</title>
+    <meta name="description" content="India's premier occupational health centre management and corporate wellness company. 10+ years, 100+ corporates served, 24/7 doctor support.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --g-dark:    #1A5C32;
+            --g-mid:     #256B3A;
+            --g-bright:  #6DBE45;
+            --g-light:   #A8D97F;
+            --black:     #0C1810;
+            --dark:      #111F16;
+            --card:      #162219;
+            --white:     #FFFFFF;
+            --cream:     #F4F8F5;
+            --muted:     rgba(255,255,255,0.60);
+            --border:    rgba(109,190,69,0.22);
+            --shadow-g:  0 8px 40px rgba(109,190,69,0.18);
+        }
+
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--black); color: var(--white); overflow-x: hidden; }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--black); }
+        ::-webkit-scrollbar-thumb { background: var(--g-bright); border-radius: 3px; }
+
+        /* ── Utilities ─────────────────────────────── */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+
+        .label {
+            display: inline-block;
+            font-size: 0.72rem; font-weight: 700;
+            letter-spacing: 0.16em; text-transform: uppercase;
+            color: var(--g-bright); margin-bottom: 14px;
+        }
+        .title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900; line-height: 1.12; margin-bottom: 18px;
+        }
+        .subtitle {
+            font-size: 1.05rem; color: var(--muted);
+            line-height: 1.75; max-width: 580px;
+        }
+
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-weight: 700; font-size: 0.92rem; border-radius: 50px;
+            padding: 14px 28px; text-decoration: none; border: none;
+            cursor: pointer; transition: all .3s; letter-spacing: .02em;
+        }
+        .btn-green { background: var(--g-bright); color: var(--black); }
+        .btn-green:hover { background: var(--g-light); transform: translateY(-2px); box-shadow: var(--shadow-g); }
+        .btn-ghost { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,.28); }
+        .btn-ghost:hover { border-color: var(--g-bright); color: var(--g-bright); transform: translateY(-2px); }
+
+        /* AOS */
+        .ao { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+        .ao.in { opacity: 1; transform: none; }
+        .d1 { transition-delay: .1s; } .d2 { transition-delay: .2s; }
+        .d3 { transition-delay: .3s; } .d4 { transition-delay: .4s; }
+        .d5 { transition-delay: .5s; } .d6 { transition-delay: .6s; }
+
+        /* ── NAVBAR ────────────────────────────────── */
+        #nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 22px 0; transition: all .4s;
+        }
+        #nav.scrolled {
+            background: rgba(12,24,16,.96); backdrop-filter: blur(24px);
+            padding: 13px 0; box-shadow: 0 4px 40px rgba(0,0,0,.5);
+        }
+        .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+
+        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .logo-icon { width: 40px; height: 40px; }
+        .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+        .logo-main { font-family: 'Montserrat',sans-serif; font-size: 1.05rem; font-weight: 900; color: var(--white); }
+        .logo-sub  { font-size: .62rem; letter-spacing: .15em; color: var(--g-bright); text-transform: uppercase; }
+
+        .nav-links { display: flex; align-items: center; gap: 30px; list-style: none; }
+        .nav-links a { color: rgba(255,255,255,.75); text-decoration: none; font-size: .88rem; font-weight: 500; transition: color .2s; }
+        .nav-links a:hover { color: var(--g-bright); }
+        .nav-cta { background: var(--g-bright)!important; color: var(--black)!important; font-weight: 700!important; padding: 9px 22px; border-radius: 50px; font-size: .88rem; }
+        .nav-cta:hover { background: var(--g-light)!important; }
+
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; background: none; border: none; }
+        .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: all .35s ease; transform-origin: center; }
+        .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        .mob-menu {
+            display: none; position: fixed; inset: 0; background: var(--dark); z-index: 999;
+            flex-direction: column; align-items: center; justify-content: center; gap: 36px;
+        }
+        .mob-menu.open { display: flex; }
+        .mob-menu a { color: var(--white); text-decoration: none; font-size: 1.5rem; font-weight: 700; transition: color .2s; }
+        .mob-menu a:hover { color: var(--g-bright); }
+
+        /* ── HERO ──────────────────────────────────── */
+        #hero {
+            min-height: 100vh; position: relative;
+            display: flex; align-items: center; overflow: hidden;
+            padding-top: 90px;
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse 60% 80% at 75% 55%, rgba(26,92,50,.55) 0%, transparent 65%),
+                radial-gradient(ellipse 40% 50% at 15% 75%, rgba(109,190,69,.12) 0%, transparent 55%),
+                linear-gradient(135deg, #0B1610 0%, #0E2015 55%, #091410 100%);
+        }
+        .hero-grid {
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(109,190,69,.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(109,190,69,.035) 1px, transparent 1px);
+            background-size: 64px 64px;
+        }
+        .hero-orbs { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+        .orb { position: absolute; border-radius: 50%; filter: blur(90px); animation: orb-float 9s ease-in-out infinite; }
+        .orb1 { width: 500px; height: 500px; background: rgba(26,92,50,.35); right: -80px; top: -120px; }
+        .orb2 { width: 320px; height: 320px; background: rgba(109,190,69,.12); right: 280px; bottom: -60px; animation-delay: 3.5s; }
+        .orb3 { width: 220px; height: 220px; background: rgba(26,92,50,.25); left: 80px; top: 32%; animation-delay: 7s; }
+        @keyframes orb-float {
+            0%,100% { transform: translate(0,0) scale(1); }
+            50% { transform: translate(18px,-22px) scale(1.06); }
+        }
+
+        .hero-content { position: relative; z-index: 2; max-width: 700px; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 9px;
+            background: rgba(109,190,69,.1); border: 1px solid rgba(109,190,69,.3);
+            padding: 9px 18px; border-radius: 50px;
+            font-size: .76rem; font-weight: 700; letter-spacing: .1em;
+            text-transform: uppercase; color: var(--g-bright);
+            margin-bottom: 28px;
+            animation: fade-up .8s ease both;
+        }
+        .badge-dot { width: 7px; height: 7px; background: var(--g-bright); border-radius: 50%; animation: pulse 2s ease infinite; }
+
+        .hero-h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(3rem, 6vw, 5.2rem); font-weight: 900; line-height: 1.04;
+            margin-bottom: 26px; animation: fade-up .8s .2s ease both;
+        }
+        .hero-h1 em { font-style: normal; color: var(--g-bright); }
+
+        .hero-p {
+            font-size: 1.12rem; color: var(--muted); line-height: 1.78;
+            max-width: 560px; margin-bottom: 40px;
+            animation: fade-up .8s .4s ease both;
+        }
+        .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; animation: fade-up .8s .55s ease both; }
+
+        .hero-trust {
+            display: flex; flex-wrap: wrap; gap: 28px;
+            margin-top: 56px; padding-top: 36px;
+            border-top: 1px solid rgba(255,255,255,.09);
+            animation: fade-up .8s .7s ease both;
+        }
+        .trust-item { display: flex; align-items: center; gap: 8px; font-size: .82rem; color: var(--muted); }
+        .trust-item svg { color: var(--g-bright); flex-shrink: 0; }
+
+        /* Hero floating cards */
+        .hero-cards {
+            position: absolute; right: 28px; top: 50%;
+            transform: translateY(-50%); display: flex;
+            flex-direction: column; gap: 14px; width: 300px;
+            animation: slide-left 1s .5s ease both;
+        }
+        .hcard {
+            background: rgba(255,255,255,.05); backdrop-filter: blur(20px);
+            border: 1px solid var(--border); border-radius: 16px;
+            padding: 18px 20px; display: flex; align-items: center; gap: 14px;
+            transition: transform .3s, border-color .3s;
+        }
+        .hcard:hover { transform: translateX(-6px); border-color: rgba(109,190,69,.45); }
+        .hcard-icon {
+            width: 46px; height: 46px; background: rgba(109,190,69,.13);
+            border-radius: 12px; display: flex; align-items: center;
+            justify-content: center; font-size: 1.4rem; flex-shrink: 0;
+        }
+        .hcard h4 { font-size: .88rem; font-weight: 700; margin-bottom: 2px; }
+        .hcard p { font-size: .74rem; color: var(--muted); }
+
+        @keyframes fade-up { from { opacity:0; transform: translateY(28px); } to { opacity:1; transform: none; } }
+        @keyframes slide-left { from { opacity:0; transform: translateY(-50%) translateX(50px); } to { opacity:1; transform: translateY(-50%) translateX(0); } }
+        @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:.5; transform:scale(1.6); } }
+
+        /* ── STATS ─────────────────────────────────── */
+        #stats { background: var(--g-dark); }
+        .stats-row { display: grid; grid-template-columns: repeat(4,1fr); }
+        .stat {
+            padding: 44px 28px; text-align: center;
+            border-right: 1px solid rgba(255,255,255,.1);
+        }
+        .stat:last-child { border-right: none; }
+        .stat-val {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+            font-weight: 900; color: var(--g-bright); display: block; line-height: 1;
+        }
+        .stat-lbl { font-size: .84rem; color: rgba(255,255,255,.72); margin-top: 8px; font-weight: 500; }
+
+        /* ── ABOUT ─────────────────────────────────── */
+        #about { padding: 120px 0; background: var(--cream); }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .about-text .label { color: var(--g-dark); }
+        .about-text .title { color: #0D1810; }
+        .about-text .subtitle { color: #4A5C50; }
+        .values { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 36px; }
+        .val-card {
+            background: var(--white); border-radius: 12px; padding: 20px;
+            border-left: 3px solid var(--g-bright);
+            box-shadow: 0 2px 16px rgba(0,0,0,.06);
+        }
+        .val-card h4 { font-size: .88rem; font-weight: 700; color: var(--g-dark); margin-bottom: 5px; }
+        .val-card p  { font-size: .79rem; color: #666; line-height: 1.55; }
+
+        .about-visual { position: relative; }
+        .about-main {
+            background: var(--g-dark); border-radius: 24px; padding: 40px;
+            position: relative; overflow: hidden;
+        }
+        .about-main::before {
+            content: ''; position: absolute; top: -60px; right: -60px;
+            width: 220px; height: 220px; border-radius: 50%; background: rgba(109,190,69,.12);
+        }
+        .about-main::after {
+            content: ''; position: absolute; bottom: -40px; left: -40px;
+            width: 160px; height: 160px; border-radius: 50%; background: rgba(109,190,69,.08);
+        }
+        .big-num {
+            font-family: 'Montserrat',sans-serif; font-size: 4rem;
+            font-weight: 900; color: var(--g-bright); display: block; position: relative; z-index: 1;
+        }
+        .big-lbl { font-size: 1rem; opacity: .75; margin-bottom: 28px; position: relative; z-index: 1; }
+        .about-list { list-style: none; position: relative; z-index: 1; }
+        .about-list li {
+            display: flex; align-items: center; gap: 10px;
+            padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,.1);
+            font-size: .88rem;
+        }
+        .about-list li:last-child { border-bottom: none; }
+        .about-list li::before { content: ''; width: 6px; height: 6px; background: var(--g-bright); border-radius: 50%; flex-shrink: 0; }
+
+        .partner-bar {
+            background: var(--white); border-radius: 14px; padding: 18px 22px;
+            margin-top: 14px; display: flex; align-items: center; gap: 14px;
+            box-shadow: 0 4px 20px rgba(0,0,0,.08);
+        }
+        .p-badge { background: var(--g-dark); color: white; font-size: .62rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 4px 9px; border-radius: 5px; white-space: nowrap; }
+        .p-name { font-size: .95rem; font-weight: 700; color: var(--black); }
+        .p-sub  { font-size: .73rem; color: #888; }
+
+        /* ── SERVICES ──────────────────────────────── */
+        #services { padding: 120px 0; background: var(--black); }
+        .sec-head { text-align: center; margin-bottom: 60px; }
+        .sec-head .subtitle { margin: 0 auto; }
+
+        .svc-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+        .svc-card {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 20px; padding: 32px; position: relative;
+            overflow: hidden; transition: all .35s;
+        }
+        .svc-card::after {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--g-dark), var(--g-bright));
+            transform: scaleX(0); transform-origin: left; transition: transform .4s;
+        }
+        .svc-card:hover { border-color: rgba(109,190,69,.5); transform: translateY(-7px); box-shadow: 0 24px 60px rgba(109,190,69,.1); }
+        .svc-card:hover::after { transform: scaleX(1); }
+        .svc-icon {
+            width: 54px; height: 54px; background: rgba(109,190,69,.1);
+            border-radius: 14px; display: flex; align-items: center;
+            justify-content: center; font-size: 1.5rem; margin-bottom: 20px;
+            transition: background .3s;
+        }
+        .svc-card:hover .svc-icon { background: rgba(109,190,69,.2); }
+        .svc-title { font-family: 'Montserrat',sans-serif; font-size: 1.05rem; font-weight: 800; margin-bottom: 12px; }
+        .svc-desc { font-size: .86rem; color: var(--muted); line-height: 1.7; margin-bottom: 18px; }
+        .svc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+        .tag {
+            background: rgba(109,190,69,.07); border: 1px solid rgba(109,190,69,.2);
+            color: var(--g-light); font-size: .7rem; padding: 3px 11px;
+            border-radius: 50px; font-weight: 600;
+        }
+
+        .extra-bar {
+            margin-top: 36px;
+            background: rgba(255,255,255,.02); border: 1px solid rgba(109,190,69,.14);
+            border-radius: 18px; padding: 30px 36px;
+            display: grid; grid-template-columns: repeat(4,1fr); gap: 20px;
+        }
+        .extra-item { text-align: center; }
+        .extra-item .ei { font-size: 1.8rem; margin-bottom: 8px; }
+        .extra-item h4 { font-size: .84rem; font-weight: 700; margin-bottom: 4px; }
+        .extra-item p  { font-size: .73rem; color: rgba(255,255,255,.45); line-height: 1.4; }
+
+        /* ── OHC ───────────────────────────────────── */
+        #ohc {
+            padding: 120px 0; background: var(--dark); position: relative; overflow: hidden;
+        }
+        #ohc::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(ellipse 55% 70% at 85% 55%, rgba(26,92,50,.22) 0%, transparent 65%);
+        }
+        .ohc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; position: relative; z-index: 2; }
+        .ohc-feats { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin-top: 36px; }
+        .ohc-feat {
+            background: rgba(255,255,255,.03); border: 1px solid var(--border);
+            border-radius: 13px; padding: 17px; display: flex; align-items: flex-start; gap: 11px;
+        }
+        .ohc-dot { width: 7px; height: 7px; background: var(--g-bright); border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+        .ohc-feat p { font-size: .84rem; color: rgba(255,255,255,.8); line-height: 1.5; }
+
+        .ohc-right { display: flex; flex-direction: column; gap: 18px; }
+        .ohc-card { background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 20px; padding: 30px; }
+        .ohc-card-lbl { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--g-bright); margin-bottom: 14px; }
+        .ohc-ul { list-style: none; display: grid; gap: 9px; }
+        .ohc-ul li { display: flex; align-items: center; gap: 9px; font-size: .86rem; color: rgba(255,255,255,.8); }
+        .ohc-ul li::before { content: '✓'; color: var(--g-bright); font-weight: 700; }
+        .ohc-accent { background: rgba(109,190,69,.06)!important; }
+
+        /* ── PROGRAMS TABLE ────────────────────────── */
+        #programs { padding: 120px 0; background: var(--cream); }
+        #programs .sec-head .label { color: var(--g-dark); }
+        #programs .sec-head .title { color: var(--black); }
+        #programs .sec-head .subtitle { color: #5A6A60; }
+        .prog-wrap { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 50px rgba(0,0,0,.08); }
+        .prog-wrap table { width: 100%; border-collapse: collapse; }
+        .prog-wrap thead { background: var(--g-dark); }
+        .prog-wrap th { padding: 20px 24px; text-align: left; font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.75); }
+        .prog-wrap td { padding: 20px 24px; font-size: .88rem; color: #333; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+        .prog-wrap tr:last-child td { border-bottom: none; }
+        .prog-wrap tr:hover td { background: #f7fbf8; }
+        .pname { font-weight: 700; color: var(--g-dark); }
+        .psub  { font-size: .79rem; color: #777; margin-top: 3px; }
+        .ptag  { display: inline-block; background: rgba(26,92,50,.08); color: var(--g-dark); padding: 3px 11px; border-radius: 50px; font-size: .75rem; font-weight: 700; }
+
+        /* ── INDUSTRIES ────────────────────────────── */
+        #industries { padding: 120px 0; background: var(--black); }
+        .ind-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 18px; margin-top: 60px; }
+        .ind-card {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 16px; padding: 34px 20px; text-align: center;
+            transition: all .3s;
+        }
+        .ind-card:hover { background: rgba(26,92,50,.3); border-color: var(--g-bright); transform: translateY(-5px); }
+        .ind-card .icon { font-size: 2.6rem; margin-bottom: 12px; display: block; }
+        .ind-card .name { font-size: .86rem; font-weight: 600; color: rgba(255,255,255,.82); }
+
+        /* ── WHY ───────────────────────────────────── */
+        #why { padding: 120px 0; background: var(--dark); }
+        .why-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+        .why-card {
+            background: rgba(255,255,255,.03); border: 1px solid var(--border);
+            border-radius: 20px; padding: 36px; position: relative;
+            overflow: hidden; transition: all .3s;
+        }
+        .why-card:hover { background: rgba(26,92,50,.22); border-color: rgba(109,190,69,.5); transform: translateY(-5px); }
+        .why-n {
+            font-family: 'Montserrat',sans-serif; font-size: 5rem; font-weight: 900;
+            color: rgba(109,190,69,.07); position: absolute; top: 8px; right: 18px; line-height: 1;
+        }
+        .why-icon { font-size: 2rem; margin-bottom: 14px; display: block; }
+        .why-title { font-family: 'Montserrat',sans-serif; font-size: .98rem; font-weight: 800; color: var(--g-bright); margin-bottom: 10px; }
+        .why-desc { font-size: .86rem; color: var(--muted); line-height: 1.72; }
+
+        /* ── PROCESS ───────────────────────────────── */
+        #process { padding: 120px 0; background: var(--black); }
+        .proc-grid {
+            display: grid; grid-template-columns: repeat(3,1fr); gap: 0; position: relative;
+            margin-top: 72px;
+        }
+        .proc-grid::before {
+            content: ''; position: absolute; top: 39px;
+            left: calc(16.67% + 18px); right: calc(16.67% + 18px); height: 2px;
+            background: linear-gradient(90deg, var(--g-dark), var(--g-bright), var(--g-dark));
+        }
+        .proc-step {
+            display: flex; flex-direction: column; align-items: center;
+            text-align: center; padding: 0 22px 48px; position: relative;
+        }
+        .step-num {
+            width: 80px; height: 80px; background: var(--g-dark);
+            border: 3px solid var(--g-bright); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Montserrat',sans-serif; font-size: 1.5rem; font-weight: 900;
+            color: var(--g-bright); margin-bottom: 22px; position: relative; z-index: 2; flex-shrink: 0;
+            transition: all .3s;
+        }
+        .proc-step:hover .step-num { background: var(--g-bright); color: var(--black); }
+        .step-title { font-family: 'Montserrat',sans-serif; font-size: .94rem; font-weight: 800; margin-bottom: 10px; }
+        .step-desc { font-size: .81rem; color: var(--muted); line-height: 1.7; }
+
+        /* ── TESTIMONIAL STRIP ─────────────────────── */
+        #trust { padding: 80px 0; background: var(--g-dark); }
+        .trust-strip { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; }
+        .trust-box {
+            background: rgba(255,255,255,.08); border-radius: 16px; padding: 28px;
+            border: 1px solid rgba(255,255,255,.12);
+        }
+        .trust-stars { color: #FFD700; font-size: 1rem; letter-spacing: 2px; margin-bottom: 14px; }
+        .trust-text { font-size: .88rem; color: rgba(255,255,255,.82); line-height: 1.7; font-style: italic; margin-bottom: 18px; }
+        .trust-who { display: flex; align-items: center; gap: 12px; }
+        .trust-av {
+            width: 38px; height: 38px; background: rgba(109,190,69,.25);
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; font-size: 1.1rem;
+        }
+        .trust-name { font-size: .84rem; font-weight: 700; }
+        .trust-role { font-size: .74rem; color: rgba(255,255,255,.55); }
+
+        /* ── CONTACT ───────────────────────────────── */
+        #contact { padding: 120px 0; background: var(--dark); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: start; }
+        .contact-info .title { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+        .contact-items { margin-top: 40px; display: flex; flex-direction: column; gap: 22px; }
+        .ci { display: flex; align-items: flex-start; gap: 16px; }
+        .ci-icon {
+            width: 44px; height: 44px; background: rgba(109,190,69,.1);
+            border: 1px solid var(--border); border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; flex-shrink: 0;
+        }
+        .ci-lbl { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--g-bright); margin-bottom: 3px; }
+        .ci-val { font-size: .94rem; color: rgba(255,255,255,.82); line-height: 1.5; }
+        .avail-bar {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: rgba(109,190,69,.08); border: 1px solid var(--border);
+            border-radius: 12px; padding: 14px 20px; margin-top: 30px;
+            font-size: .84rem; color: rgba(255,255,255,.75);
+        }
+        .green-dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; animation: pulse 2s ease infinite; }
+
+        .contact-form {
+            background: rgba(255,255,255,.03); border: 1px solid var(--border);
+            border-radius: 24px; padding: 48px;
+        }
+        .form-head { font-family: 'Montserrat',sans-serif; font-size: 1.4rem; font-weight: 900; margin-bottom: 6px; }
+        .form-sub  { font-size: .86rem; color: var(--muted); margin-bottom: 30px; }
+        .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .fg { margin-bottom: 14px; }
+        .fg label { display: block; font-size: .77rem; font-weight: 600; color: rgba(255,255,255,.65); margin-bottom: 6px; letter-spacing: .03em; }
+        .fg input, .fg select, .fg textarea {
+            width: 100%; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1);
+            border-radius: 10px; padding: 12px 16px; color: white; font-size: .88rem;
+            font-family: 'Inter',sans-serif; transition: border-color .3s; outline: none;
+        }
+        .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--g-bright); }
+        .fg textarea { resize: vertical; min-height: 100px; }
+        .fg select option { background: var(--dark); }
+        .f-btn {
+            width: 100%; background: var(--g-bright); color: var(--black);
+            border: none; border-radius: 10px; padding: 14px; font-size: .98rem;
+            font-weight: 700; cursor: pointer; transition: all .3s; margin-top: 6px;
+            font-family: 'Inter',sans-serif;
+        }
+        .f-btn:hover { background: var(--g-light); transform: translateY(-2px); box-shadow: var(--shadow-g); }
+
+        /* ── FOOTER ────────────────────────────────── */
+        footer { background: var(--black); border-top: 1px solid rgba(255,255,255,.07); padding: 64px 0 32px; }
+        .foot-top { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 52px; }
+        .foot-brand p { font-size: .84rem; color: var(--muted); line-height: 1.7; margin-top: 16px; max-width: 260px; }
+        .foot-tagline { display: inline-block; font-size: .7rem; letter-spacing: .12em; color: var(--g-bright); margin-top: 14px; font-weight: 700; }
+        .foot-col h5 { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.38); margin-bottom: 20px; }
+        .foot-col ul { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+        .foot-col ul a { color: rgba(255,255,255,.58); text-decoration: none; font-size: .86rem; transition: color .2s; }
+        .foot-col ul a:hover { color: var(--g-bright); }
+        .foot-btm {
+            display: flex; align-items: center; justify-content: space-between;
+            padding-top: 28px; border-top: 1px solid rgba(255,255,255,.07);
+            font-size: .78rem; color: rgba(255,255,255,.3);
+        }
+
+        /* ── WHATSAPP ──────────────────────────────── */
+        .wa-btn {
+            position: fixed; bottom: 30px; right: 30px; width: 56px; height: 56px;
+            background: #25D366; border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; text-decoration: none; z-index: 999;
+            box-shadow: 0 4px 24px rgba(37,211,102,.4); transition: all .3s;
+            animation: fade-up 1s 2s ease both;
+        }
+        .wa-btn:hover { transform: scale(1.12) translateY(-4px); box-shadow: 0 10px 36px rgba(37,211,102,.5); }
+        .wa-btn svg { fill: white; }
+
+        /* ── RESPONSIVE ────────────────────────────── */
+        @media (max-width: 1100px) {
+            .hero-cards { display: none; }
+            .svc-grid { grid-template-columns: repeat(2,1fr); }
+            .foot-top { grid-template-columns: 1fr 1fr; }
+            .ind-grid { grid-template-columns: repeat(3,1fr); }
+        }
+        @media (max-width: 768px) {
+            /* Navbar */
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+
+            /* Section padding */
+            #about, #services, #ohc, #programs, #industries, #why, #process, #trust, #contact { padding: 72px 0; }
+
+            /* Grids → single column */
+            .about-grid, .ohc-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+            .svc-grid, .why-grid, .trust-strip { grid-template-columns: 1fr; }
+            .proc-grid { grid-template-columns: 1fr; gap: 32px; }
+            .proc-grid::before { display: none; }
+            .ind-grid { grid-template-columns: repeat(2,1fr); }
+            .extra-bar { grid-template-columns: repeat(2,1fr); }
+            .values, .ohc-feats { grid-template-columns: 1fr; }
+
+            /* Stats */
+            .stats-row { grid-template-columns: repeat(2,1fr); }
+            .stat:nth-child(2) { border-right: none; }
+            .stat { padding: 32px 20px; }
+
+            /* Programs table — scrollable on mobile */
+            .prog-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 16px; }
+            .prog-wrap table { min-width: 620px; }
+
+            /* Forms */
+            .f-row { grid-template-columns: 1fr; }
+            .foot-top { grid-template-columns: 1fr; }
+            .contact-form { padding: 28px 20px; }
+
+            /* Hero */
+            .hero-trust { gap: 16px; }
+            #hero { padding-top: 100px; padding-bottom: 40px; }
+
+            /* Footer */
+            .foot-btm { flex-direction: column; gap: 8px; text-align: center; }
+        }
+        @media (max-width: 480px) {
+            .hero-btns { flex-direction: column; }
+            .extra-bar { grid-template-columns: 1fr; }
+            .ind-grid { grid-template-columns: repeat(2,1fr); }
+            .hero-badge { font-size: .68rem; padding: 7px 14px; }
+            .stat-val { font-size: 2rem; }
+            .contact-form { padding: 24px 16px; }
+            .svc-card, .why-card, .trust-box { padding: 24px 20px; }
+            .about-main { padding: 28px 24px; }
+            .container { padding: 0 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══════════════════════════════════════════════════ -->
+<nav id="nav">
+    <div class="container">
+        <div class="nav-inner">
+            <a href="#hero" class="logo">
+                <svg class="logo-icon" viewBox="0 0 40 40" fill="none">
+                    <rect width="40" height="40" rx="9" fill="#1A5C32"/>
+                    <path d="M20 7v26M7 20h26" stroke="#6DBE45" stroke-width="3.5" stroke-linecap="round"/>
+                    <circle cx="20" cy="20" r="8" stroke="#6DBE45" stroke-width="1.5" opacity=".4"/>
+                    <path d="M14 14 Q12 20 14 26" stroke="#6DBE45" stroke-width="1.2" fill="none" opacity=".5"/>
+                    <path d="M26 14 Q28 20 26 26" stroke="#6DBE45" stroke-width="1.2" fill="none" opacity=".5"/>
+                </svg>
+                <div class="logo-text">
+                    <span class="logo-main">Care & Cure</span>
+                    <span class="logo-sub">Wellness</span>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#ohc">OHC</a></li>
+                <li><a href="#programs">Programs</a></li>
+                <li><a href="#why">Why Us</a></li>
+                <li><a href="#contact" class="nav-cta">Get Started</a></li>
+            </ul>
+            <button class="hamburger" id="hbg" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<nav class="mob-menu" id="mob">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#ohc">OHC Management</a>
+    <a href="#programs">Health Programs</a>
+    <a href="#industries">Industries</a>
+    <a href="#why">Why Choose Us</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<!-- ══ HERO ════════════════════════════════════════════════════ -->
+<section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-orbs">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+    </div>
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                India's Trusted OHC & Wellness Partner
+            </div>
+            <h1 class="hero-h1">
+                Empowering<br>
+                Organisations With<br>
+                <em>Healthier Workforces</em>
+            </h1>
+            <p class="hero-p">
+                End-to-end occupational health, OHC management, and corporate wellness solutions — tailored to your industry, workforce, and regulatory requirements. 10+ years. 100+ corporates.
+            </p>
+            <div class="hero-btns">
+                <a href="#contact" class="btn btn-green">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    Get Free Consultation
+                </a>
+                <a href="#services" class="btn btn-ghost">Explore Services</a>
+            </div>
+            <div class="hero-trust">
+                <div class="trust-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Factory Act Compliant
+                </div>
+                <div class="trust-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    OSHA Guidelines
+                </div>
+                <div class="trust-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    100+ Corporates Served
+                </div>
+                <div class="trust-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Sterling Accuris Lab Partner
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-cards">
+        <div class="hcard">
+            <div class="hcard-icon">🏥</div>
+            <div>
+                <h4>OHC Management</h4>
+                <p>Complete setup, staffing & operations</p>
+            </div>
+        </div>
+        <div class="hcard">
+            <div class="hcard-icon">🩺</div>
+            <div>
+                <h4>24/7 Doctor Support</h4>
+                <p>Round-the-clock physician access</p>
+            </div>
+        </div>
+        <div class="hcard">
+            <div class="hcard-icon">🚑</div>
+            <div>
+                <h4>Emergency Response</h4>
+                <p>Rapid on-site medical intervention</p>
+            </div>
+        </div>
+        <div class="hcard">
+            <div class="hcard-icon">📋</div>
+            <div>
+                <h4>Compliance Documentation</h4>
+                <p>Statutory reports & audit-ready records</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ STATS ════════════════════════════════════════════════════ -->
+<div id="stats">
+    <div class="stats-row">
+        <div class="stat ao">
+            <span class="stat-val"><span data-count="10">0</span>+</span>
+            <p class="stat-lbl">Years of Experience</p>
+        </div>
+        <div class="stat ao d1">
+            <span class="stat-val">24/7</span>
+            <p class="stat-lbl">Doctor Support</p>
+        </div>
+        <div class="stat ao d2">
+            <span class="stat-val"><span data-count="100">0</span>+</span>
+            <p class="stat-lbl">Corporates Served</p>
+        </div>
+        <div class="stat ao d3">
+            <span class="stat-val">OHC</span>
+            <p class="stat-lbl">Management Experts</p>
+        </div>
+    </div>
+</div>
+
+<!-- ══ ABOUT ════════════════════════════════════════════════════ -->
+<section id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-text ao">
+                <span class="label">Who We Are</span>
+                <h2 class="title">India's Premier OHC &amp; Corporate Wellness Company</h2>
+                <p class="subtitle">Care &amp; Cure Wellness bridges the gap between corporates and quality healthcare. We partner with leading hospitals, diagnostic labs, and medical professionals to ensure help is always at hand — from routine screenings to critical emergencies.</p>
+                <div class="values">
+                    <div class="val-card">
+                        <h4>Our Mission</h4>
+                        <p>Provide accessible, professional occupational health solutions that empower organisations through a healthier workforce.</p>
+                    </div>
+                    <div class="val-card">
+                        <h4>Our Vision</h4>
+                        <p>Be India's most trusted partner for corporate occupational health — setting the benchmark for quality, compliance, and care.</p>
+                    </div>
+                    <div class="val-card">
+                        <h4>Excellence &amp; Integrity</h4>
+                        <p>Best-in-class guidance backed by meticulous, error-free documentation and over a decade of hands-on expertise.</p>
+                    </div>
+                    <div class="val-card">
+                        <h4>Compassion &amp; Innovation</h4>
+                        <p>Every solution is crafted with care for people and driven by continuous improvement in healthcare delivery.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="about-visual ao d3">
+                <div class="about-main">
+                    <span class="big-num">10+</span>
+                    <p class="big-lbl">Years Empowering Workforces Across India</p>
+                    <ul class="about-list">
+                        <li>Pan-India service coverage</li>
+                        <li>Qualified MBBS doctors on staff</li>
+                        <li>Trained occupational health nurses</li>
+                        <li>Ambulance vehicles with certified drivers</li>
+                        <li>Empanelled with leading hospitals &amp; labs</li>
+                        <li>Doorstep deployment to your facility</li>
+                    </ul>
+                </div>
+                <div class="partner-bar">
+                    <span class="p-badge">Official Lab Partner</span>
+                    <div>
+                        <div class="p-name">Sterling Accuris Diagnostics</div>
+                        <div class="p-sub">Pathology lab that cares</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ SERVICES ═════════════════════════════════════════════════ -->
+<section id="services">
+    <div class="container">
+        <div class="sec-head ao">
+            <span class="label">What We Offer</span>
+            <h2 class="title">Comprehensive Healthcare Services</h2>
+            <p class="subtitle">From pre-employment screening to emergency response — a complete ecosystem of occupational health solutions for every industry.</p>
+        </div>
+        <div class="svc-grid">
+            <div class="svc-card ao">
+                <div class="svc-icon">🔍</div>
+                <h3 class="svc-title">Pre-Employment Health Check-Up</h3>
+                <p class="svc-desc">Comprehensive screening of prospective employees including CBC, blood sugar, liver &amp; kidney function tests, chest X-ray, ECG, vision &amp; hearing tests, and BMI assessment.</p>
+                <div class="svc-tags">
+                    <span class="tag">CBC</span><span class="tag">ECG</span>
+                    <span class="tag">Chest X-Ray</span><span class="tag">LFT / KFT</span>
+                </div>
+            </div>
+            <div class="svc-card ao d1">
+                <div class="svc-icon">📅</div>
+                <h3 class="svc-title">Periodical Health Check-Up</h3>
+                <p class="svc-desc">Scheduled health assessments for existing employees to monitor health trends, detect early warning signs, and ensure ongoing fitness for duty in compliance with the Factory Act.</p>
+                <div class="svc-tags">
+                    <span class="tag">Factory Act</span><span class="tag">Annual</span><span class="tag">Bi-Annual</span>
+                </div>
+            </div>
+            <div class="svc-card ao d2">
+                <div class="svc-icon">🎯</div>
+                <h3 class="svc-title">Customised Health Packages</h3>
+                <p class="svc-desc">Tailor-made wellness packages designed around your industry, risk profile, and regulatory requirements — spanning light-duty office roles to heavy-industry positions.</p>
+                <div class="svc-tags">
+                    <span class="tag">Custom Panel</span><span class="tag">Risk-Based</span><span class="tag">Executive</span>
+                </div>
+            </div>
+            <div class="svc-card ao d1">
+                <div class="svc-icon">🏥</div>
+                <h3 class="svc-title">OHC Staffing &amp; Management</h3>
+                <p class="svc-desc">End-to-end staffing solutions including qualified MBBS Doctors, Nurses, Paramedics, Drivers, and Ambulance services with complete duty scheduling and documentation management.</p>
+                <div class="svc-tags">
+                    <span class="tag">MBBS Doctors</span><span class="tag">Nurses</span><span class="tag">Paramedics</span>
+                </div>
+            </div>
+            <div class="svc-card ao d2">
+                <div class="svc-icon">🚑</div>
+                <h3 class="svc-title">Emergency Medical Response</h3>
+                <p class="svc-desc">Acting as a rapid response bridge between your facility and empanelled hospitals &amp; labs, ensuring critical care decisions are made quickly during on-site accidents or medical emergencies.</p>
+                <div class="svc-tags">
+                    <span class="tag">24/7</span><span class="tag">Ambulance</span><span class="tag">First Aid</span>
+                </div>
+            </div>
+            <div class="svc-card ao d3">
+                <div class="svc-icon">📄</div>
+                <h3 class="svc-title">Health &amp; Safety Documentation</h3>
+                <p class="svc-desc">Meticulous, error-free maintenance of medical records, fitness certificates, case-wise health histories, and statutory compliance reports for audits and regulatory submissions.</p>
+                <div class="svc-tags">
+                    <span class="tag">Compliance</span><span class="tag">MIS Reports</span><span class="tag">Audit-Ready</span>
+                </div>
+            </div>
+        </div>
+        <div class="extra-bar ao">
+            <div class="extra-item">
+                <div class="ei">🔬</div>
+                <h4>Pathology Lab Services</h4>
+                <p>Full diagnostic panel via Sterling Accuris</p>
+            </div>
+            <div class="extra-item">
+                <div class="ei">👂</div>
+                <h4>Audiometry &amp; Spirometry</h4>
+                <p>Occupational hazard exposure monitoring</p>
+            </div>
+            <div class="extra-item">
+                <div class="ei">💉</div>
+                <h4>Vaccination Services</h4>
+                <p>Preventive immunisation programmes</p>
+            </div>
+            <div class="extra-item">
+                <div class="ei">🧘</div>
+                <h4>Wellness Campaigns</h4>
+                <p>Health awareness &amp; education programs</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ OHC MANAGEMENT ═══════════════════════════════════════════ -->
+<section id="ohc">
+    <div class="container">
+        <div class="ohc-grid">
+            <div class="ao">
+                <span class="label">OHC Management</span>
+                <h2 class="title">Complete Occupational Health Centre Solutions</h2>
+                <p class="subtitle">We don't merely supply staff — we manage the entire OHC ecosystem within manufacturing plants, corporate campuses, and industrial zones.</p>
+                <div class="ohc-feats">
+                    <div class="ohc-feat"><div class="ohc-dot"></div><p>Qualified &amp; experienced MBBS Doctors</p></div>
+                    <div class="ohc-feat"><div class="ohc-dot"></div><p>Trained occupational health nurses</p></div>
+                    <div class="ohc-feat"><div class="ohc-dot"></div><p>Ambulance vehicles with certified drivers</p></div>
+                    <div class="ohc-feat"><div class="ohc-dot"></div><p>Comprehensive medical equipment supply</p></div>
+                    <div class="ohc-feat"><div class="ohc-dot"></div><p>Duty rosters &amp; shift scheduling</p></div>
+                    <div class="ohc-feat"><div class="ohc-dot"></div><p>Employee health record management</p></div>
+                    <div class="ohc-feat"><div class="ohc-dot"></div><p>Timely salary disbursement for all OHC staff</p></div>
+                    <div class="ohc-feat"><div class="ohc-dot"></div><p>Liaison with regulatory authorities</p></div>
+                </div>
+            </div>
+            <div class="ohc-right ao d3">
+                <div class="ohc-card">
+                    <div class="ohc-card-lbl">Services We Manage at OHC</div>
+                    <ul class="ohc-ul">
+                        <li>Fitness-for-duty assessments</li>
+                        <li>On-site first aid and emergency triage</li>
+                        <li>Medicine inventory management</li>
+                        <li>Diagnosis and record-keeping systems</li>
+                        <li>Case-wise health history tracking</li>
+                        <li>Coordination with empanelled hospitals</li>
+                        <li>Statutory compliance documentation</li>
+                        <li>Monthly health MIS reports for management</li>
+                    </ul>
+                </div>
+                <div class="ohc-card ohc-accent">
+                    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+                        <span style="font-size:2rem;">📊</span>
+                        <div>
+                            <div style="font-weight:700;font-size:.98rem;">Monthly MIS Reports</div>
+                            <div style="font-size:.78rem;color:var(--muted);">Data-driven health insights for leadership</div>
+                        </div>
+                    </div>
+                    <p style="font-size:.84rem;color:var(--muted);line-height:1.7;">Comprehensive health analytics, trend tracking, and compliance dashboards delivered monthly to support informed organisational decision-making.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ PROGRAMS ═════════════════════════════════════════════════ -->
+<section id="programs">
+    <div class="container">
+        <div class="sec-head ao">
+            <span class="label">Health Programs</span>
+            <h2 class="title" style="color:var(--black)">Corporate Health Check-Up Programmes</h2>
+            <p class="subtitle" style="color:#5A6A60">Regular assessments calibrated to your industry, workforce demographics, and regulatory obligations — reducing absenteeism and improving productivity.</p>
+        </div>
+        <div class="prog-wrap ao">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Programme</th>
+                        <th>Target Group</th>
+                        <th>Key Parameters</th>
+                        <th>Frequency</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="pname">Pre-Employment Health Check-Up</div>
+                            <div class="psub">New joiners screening</div>
+                        </td>
+                        <td>New joiners &amp; prospective employees</td>
+                        <td>CBC, Blood Sugar, LFT, KFT, Chest X-Ray, ECG, Vision, Hearing, BMI, Urine Analysis</td>
+                        <td><span class="ptag">Once at onboarding</span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="pname">Periodical / Annual Health Check-Up</div>
+                            <div class="psub">Workforce health monitoring</div>
+                        </td>
+                        <td>All employees (role-wise packages)</td>
+                        <td>Comprehensive panel + Occupational hazard-specific tests + Executive package</td>
+                        <td><span class="ptag">Annually / Bi-annually</span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="pname">Customised Wellness Package</div>
+                            <div class="psub">High-risk &amp; executive health</div>
+                        </td>
+                        <td>Senior management, high-risk role workers</td>
+                        <td>Tailored panel based on age, role hazards, medical history, and company requirements</td>
+                        <td><span class="ptag">As per client schedule</span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="pname">Fitness-for-Duty Assessment</div>
+                            <div class="psub">Return-to-work evaluation</div>
+                        </td>
+                        <td>Workers returning from illness / injury</td>
+                        <td>Targeted examination per the nature of illness / injury and job demands</td>
+                        <td><span class="ptag">Case-by-case basis</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- ══ INDUSTRIES ════════════════════════════════════════════════ -->
+<section id="industries">
+    <div class="container">
+        <div class="sec-head ao">
+            <span class="label">Who We Serve</span>
+            <h2 class="title">Industries We Serve</h2>
+            <p class="subtitle" style="margin:0 auto">Trusted by diverse industries across India for comprehensive occupational health management solutions.</p>
+        </div>
+        <div class="ind-grid">
+            <div class="ind-card ao">
+                <span class="icon">🏭</span>
+                <div class="name">Manufacturing</div>
+            </div>
+            <div class="ind-card ao d1">
+                <span class="icon">🏢</span>
+                <div class="name">Corporate Offices</div>
+            </div>
+            <div class="ind-card ao d2">
+                <span class="icon">🏗️</span>
+                <div class="name">Construction Sites</div>
+            </div>
+            <div class="ind-card ao d3">
+                <span class="icon">📦</span>
+                <div class="name">Warehousing &amp; Logistics</div>
+            </div>
+            <div class="ind-card ao d4">
+                <span class="icon">⚙️</span>
+                <div class="name">Industrial Plants</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ WHY CHOOSE US ════════════════════════════════════════════ -->
+<section id="why">
+    <div class="container">
+        <div class="sec-head ao">
+            <span class="label">Why Care &amp; Cure</span>
+            <h2 class="title">The Difference You Can Count On</h2>
+            <p class="subtitle" style="margin:0 auto">Six reasons leading organisations across India trust us with their most valuable asset — their people.</p>
+        </div>
+        <div class="why-grid">
+            <div class="why-card ao">
+                <div class="why-n">01</div>
+                <span class="why-icon">🏆</span>
+                <div class="why-title">10+ Years of Expertise</div>
+                <p class="why-desc">Our seasoned team brings over a decade of hands-on occupational health experience, ensuring you receive best-in-class guidance and service delivery from day one.</p>
+            </div>
+            <div class="why-card ao d1">
+                <div class="why-n">02</div>
+                <span class="why-icon">🚪</span>
+                <div class="why-title">Doorstep Healthcare Solutions</div>
+                <p class="why-desc">We bring specialised healthcare expertise directly to your facility, saving valuable time and minimising operational disruption. No travel, no delays.</p>
+            </div>
+            <div class="why-card ao d2">
+                <div class="why-n">03</div>
+                <span class="why-icon">🩺</span>
+                <div class="why-title">24/7 Qualified Doctor Support</div>
+                <p class="why-desc">Round-the-clock medical support from qualified physicians, ensuring your employees always have access to professional medical advice and emergency care.</p>
+            </div>
+            <div class="why-card ao d1">
+                <div class="why-n">04</div>
+                <span class="why-icon">🎯</span>
+                <div class="why-title">Tailor-Made Corporate Solutions</div>
+                <p class="why-desc">Every organisation is unique. We craft customised health packages and OHC solutions that align precisely with your industry requirements and workforce profile.</p>
+            </div>
+            <div class="why-card ao d2">
+                <div class="why-n">05</div>
+                <span class="why-icon">🌐</span>
+                <div class="why-title">Hospital &amp; Lab Network</div>
+                <p class="why-desc">Extensive empanelment with leading hospitals and diagnostic labs ensures rapid, accurate referrals during emergencies — saving precious time and lives.</p>
+            </div>
+            <div class="why-card ao d3">
+                <div class="why-n">06</div>
+                <span class="why-icon">📋</span>
+                <div class="why-title">Compliance &amp; Documentation Excellence</div>
+                <p class="why-desc">Meticulous, error-free documentation ensuring full regulatory compliance under the Factory Act, OSHA guidelines, and all other applicable statutory requirements.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ PROCESS ══════════════════════════════════════════════════ -->
+<section id="process">
+    <div class="container">
+        <div class="sec-head ao">
+            <span class="label">How We Work</span>
+            <h2 class="title">Our Proven 6-Step Process</h2>
+            <p class="subtitle" style="margin:0 auto">From first consultation to ongoing service excellence — a seamless, structured approach built for results.</p>
+        </div>
+        <div class="proc-grid">
+            <div class="proc-step ao">
+                <div class="step-num">01</div>
+                <h3 class="step-title">Initial Consultation</h3>
+                <p class="step-desc">We understand your organisational needs, workforce size, industry type, and regulatory requirements through an in-depth discovery session.</p>
+            </div>
+            <div class="proc-step ao d1">
+                <div class="step-num">02</div>
+                <h3 class="step-title">Custom Proposal</h3>
+                <p class="step-desc">A tailored health solution proposal is prepared, including service scope, timelines, staffing requirements, and transparent pricing.</p>
+            </div>
+            <div class="proc-step ao d2">
+                <div class="step-num">03</div>
+                <h3 class="step-title">Mobilisation</h3>
+                <p class="step-desc">Our team and empanelled healthcare providers are deployed to your facility or coordinated remotely with minimal lead time.</p>
+            </div>
+            <div class="proc-step ao d3">
+                <div class="step-num">04</div>
+                <h3 class="step-title">Service Delivery</h3>
+                <p class="step-desc">Health check-ups, OHC management, and emergency response services are executed as per agreed standards and SLAs.</p>
+            </div>
+            <div class="proc-step ao d4">
+                <div class="step-num">05</div>
+                <h3 class="step-title">Documentation &amp; MIS</h3>
+                <p class="step-desc">All records, reports, and statutory compliance documents are prepared and submitted accurately and on schedule.</p>
+            </div>
+            <div class="proc-step ao d5">
+                <div class="step-num">06</div>
+                <h3 class="step-title">Review &amp; Feedback</h3>
+                <p class="step-desc">Regular service reviews ensure continuous improvement and alignment with your evolving organisational needs.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ TRUST / TESTIMONIALS ════════════════════════════════════ -->
+<section id="trust">
+    <div class="container">
+        <div class="sec-head ao" style="margin-bottom:48px;">
+            <span class="label" style="color:rgba(255,255,255,.65)">Client Testimonials</span>
+            <h2 class="title">Trusted by Organisations Across India</h2>
+        </div>
+        <div class="trust-strip">
+            <div class="trust-box ao">
+                <div class="trust-stars">★★★★★</div>
+                <p class="trust-text">"Care &amp; Cure set up and manages our entire OHC at our Sanand manufacturing plant. The response time during emergencies and quality of medical staff has been exceptional."</p>
+                <div class="trust-who">
+                    <div class="trust-av">👨‍💼</div>
+                    <div>
+                        <div class="trust-name">HR Manager</div>
+                        <div class="trust-role">Automotive Manufacturing, Gujarat</div>
+                    </div>
+                </div>
+            </div>
+            <div class="trust-box ao d2">
+                <div class="trust-stars">★★★★★</div>
+                <p class="trust-text">"The periodical health check-up programme they designed for our 300+ workforce is thorough, efficient, and fully compliant with Factory Act requirements. Highly recommended."</p>
+                <div class="trust-who">
+                    <div class="trust-av">👩‍💼</div>
+                    <div>
+                        <div class="trust-name">Safety Officer</div>
+                        <div class="trust-role">Chemical Industrial Plant, Ahmedabad</div>
+                    </div>
+                </div>
+            </div>
+            <div class="trust-box ao d4">
+                <div class="trust-stars">★★★★★</div>
+                <p class="trust-text">"Their documentation and MIS reporting is world-class. We sailed through our factory audit last year without a single compliance gap. That's the peace of mind we needed."</p>
+                <div class="trust-who">
+                    <div class="trust-av">👨‍⚕️</div>
+                    <div>
+                        <div class="trust-name">EHS Head</div>
+                        <div class="trust-role">Warehousing &amp; Logistics, Sanand GIDC</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ CONTACT ══════════════════════════════════════════════════ -->
+<section id="contact">
+    <div class="container">
+        <div class="contact-grid">
+            <div class="contact-info ao">
+                <span class="label">Get in Touch</span>
+                <h2 class="title">Let's Build a Healthier Workforce Together</h2>
+                <p class="subtitle">Reach out to understand how Care &amp; Cure Wellness can add measurable value to your organisation. Our team responds within 24 hours.</p>
+                <div class="contact-items">
+                    <div class="ci">
+                        <div class="ci-icon">📞</div>
+                        <div>
+                            <div class="ci-lbl">Phone / WhatsApp</div>
+                            <div class="ci-val">+91-7226018900</div>
+                            <div class="ci-val" style="font-size:.83rem;opacity:.65;margin-top:2px">+91-8799226467</div>
+                        </div>
+                    </div>
+                    <div class="ci">
+                        <div class="ci-icon">✉️</div>
+                        <div>
+                            <div class="ci-lbl">Email</div>
+                            <div class="ci-val">info@carecurewellness.com</div>
+                            <div class="ci-val" style="font-size:.83rem;opacity:.65;margin-top:2px">office@carecurewellness.com</div>
+                        </div>
+                    </div>
+                    <div class="ci">
+                        <div class="ci-icon">📍</div>
+                        <div>
+                            <div class="ci-lbl">Office Address</div>
+                            <div class="ci-val">Shop No. 109, 1st Floor, Shivdhara Complex,<br>Bol Gam Chokdi, Sanand GIDC — 382110</div>
+                        </div>
+                    </div>
+                    <div class="ci">
+                        <div class="ci-icon">🌐</div>
+                        <div>
+                            <div class="ci-lbl">Website</div>
+                            <div class="ci-val">www.carecurewellness.com</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="avail-bar">
+                    <span class="green-dot"></span>
+                    Mon–Sat, 9:00 AM – 7:00 PM &nbsp;|&nbsp; 24/7 Emergency Support
+                </div>
+            </div>
+            <div class="contact-form ao d3">
+                <h3 class="form-head">Request a Consultation</h3>
+                <p class="form-sub">Fill in your details and we'll get back to you within 24 hours with a tailored solution.</p>
+                <form id="cForm" onsubmit="submitForm(event)">
+                    <div class="f-row">
+                        <div class="fg">
+                            <label>Full Name *</label>
+                            <input type="text" placeholder="Your name" required>
+                        </div>
+                        <div class="fg">
+                            <label>Company Name *</label>
+                            <input type="text" placeholder="Your company" required>
+                        </div>
+                    </div>
+                    <div class="f-row">
+                        <div class="fg">
+                            <label>Phone Number *</label>
+                            <input type="tel" placeholder="+91 XXXXX XXXXX" required>
+                        </div>
+                        <div class="fg">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="your@email.com">
+                        </div>
+                    </div>
+                    <div class="fg">
+                        <label>Service Required</label>
+                        <select>
+                            <option value="">Select a service...</option>
+                            <option>OHC Setup &amp; Management</option>
+                            <option>Pre-Employment Health Check-Up</option>
+                            <option>Periodical Health Check-Up</option>
+                            <option>Customised Health Package</option>
+                            <option>Emergency Medical Response</option>
+                            <option>Health &amp; Safety Documentation</option>
+                            <option>Multiple Services / Full Partnership</option>
+                        </select>
+                    </div>
+                    <div class="fg">
+                        <label>Workforce Size</label>
+                        <select>
+                            <option value="">Select workforce size...</option>
+                            <option>1–50 employees</option>
+                            <option>51–200 employees</option>
+                            <option>201–500 employees</option>
+                            <option>500+ employees</option>
+                        </select>
+                    </div>
+                    <div class="fg">
+                        <label>Message</label>
+                        <textarea placeholder="Tell us about your specific requirements, industry, and any compliance needs..."></textarea>
+                    </div>
+                    <button type="submit" class="f-btn">Send Enquiry →</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════════ -->
+<footer>
+    <div class="container">
+        <div class="foot-top">
+            <div class="foot-brand">
+                <a href="#hero" class="logo">
+                    <svg width="38" height="38" viewBox="0 0 40 40" fill="none">
+                        <rect width="40" height="40" rx="9" fill="#1A5C32"/>
+                        <path d="M20 7v26M7 20h26" stroke="#6DBE45" stroke-width="3.5" stroke-linecap="round"/>
+                    </svg>
+                    <div class="logo-text">
+                        <span class="logo-main">Care &amp; Cure</span>
+                        <span class="logo-sub">Wellness</span>
+                    </div>
+                </a>
+                <p>India's premier occupational health and corporate wellness company — empowering organisations through healthier, safer, more productive workforces.</p>
+                <span class="foot-tagline">Trusted · Response · Treatment</span>
+            </div>
+            <div class="foot-col">
+                <h5>Services</h5>
+                <ul>
+                    <li><a href="#services">Pre-Employment Check-Up</a></li>
+                    <li><a href="#services">Periodical Health Check-Up</a></li>
+                    <li><a href="#services">OHC Staffing &amp; Management</a></li>
+                    <li><a href="#services">Emergency Medical Response</a></li>
+                    <li><a href="#services">Health &amp; Safety Documentation</a></li>
+                    <li><a href="#services">Vaccination Services</a></li>
+                </ul>
+            </div>
+            <div class="foot-col">
+                <h5>Company</h5>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#ohc">OHC Management</a></li>
+                    <li><a href="#programs">Health Programs</a></li>
+                    <li><a href="#industries">Industries</a></li>
+                    <li><a href="#why">Why Choose Us</a></li>
+                    <li><a href="#process">Our Process</a></li>
+                </ul>
+            </div>
+            <div class="foot-col">
+                <h5>Contact</h5>
+                <ul>
+                    <li><a href="tel:+917226018900">+91-7226018900</a></li>
+                    <li><a href="tel:+918799226467">+91-8799226467</a></li>
+                    <li><a href="mailto:info@carecurewellness.com">info@carecurewellness.com</a></li>
+                    <li><a href="mailto:office@carecurewellness.com">office@carecurewellness.com</a></li>
+                    <li><a href="#contact">Sanand GIDC, Gujarat</a></li>
+                    <li><a href="#contact">Pan-India Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="foot-btm">
+            <span>© 2025 Care &amp; Cure Wellness. All rights reserved.</span>
+            <span>A Healthcare Solutions</span>
+        </div>
+    </div>
+</footer>
+
+<!-- ══ WHATSAPP FLOAT ════════════════════════════════════════════ -->
+<a href="https://wa.me/917226018900" class="wa-btn" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+</a>
+
+<script>
+    // ── Navbar ──────────────────────────────────────
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60));
+
+    // ── Mobile menu ─────────────────────────────────
+    const mob = document.getElementById('mob');
+    const hbg = document.getElementById('hbg');
+    function closeMenu() { mob.classList.remove('open'); hbg.classList.remove('open'); }
+    hbg.addEventListener('click', () => {
+        const isOpen = mob.classList.toggle('open');
+        hbg.classList.toggle('open', isOpen);
+    });
+    mob.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+
+    // ── AOS scroll reveal ───────────────────────────
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+    document.querySelectorAll('.ao').forEach(el => io.observe(el));
+
+    // ── Counter animation ───────────────────────────
+    function runCount(el, target, dur = 1400) {
+        let s = 0;
+        const fn = ts => {
+            if (!s) s = ts;
+            const p = Math.min((ts - s) / dur, 1);
+            el.textContent = Math.floor((1 - Math.pow(1 - p, 3)) * target);
+            if (p < 1) requestAnimationFrame(fn); else el.textContent = target;
+        };
+        requestAnimationFrame(fn);
+    }
+    const cio = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                document.querySelectorAll('[data-count]').forEach(el => runCount(el, +el.dataset.count));
+                cio.disconnect();
+            }
+        });
+    }, { threshold: 0.5 });
+    cio.observe(document.getElementById('stats'));
+
+    // ── Form submit ─────────────────────────────────
+    function submitForm(e) {
+        e.preventDefault();
+        const btn = e.target.querySelector('.f-btn');
+        btn.textContent = '✓ Enquiry received! We\'ll respond within 24 hours.';
+        btn.style.background = '#22c55e';
+        btn.disabled = true;
+        setTimeout(() => {
+            btn.textContent = 'Send Enquiry →';
+            btn.style.background = '';
+            btn.disabled = false;
+            e.target.reset();
+        }, 5000);
+    }
+
+    // ── Smooth scroll ───────────────────────────────
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const t = document.querySelector(a.getAttribute('href'));
+            if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        });
+    });
+</script>
+</body>
+</html>
